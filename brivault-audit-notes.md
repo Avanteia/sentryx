@@ -83,3 +83,8 @@ R9  "cancelParticipation leaves stale winner accounting" => ACCEPT (= my H5), Hi
 R10 "cancelParticipation leaves joined shares in winner count" => DUPLICATE of R9 (same root cause, same fix). Merge. Numbers (2.4625 paid, 2.4625 locked) are correct by hand and same mechanism as the R9 PoC.
 
 R11 "Unrestricted inherited ERC4626 withdrawal lets losers withdraw" => DUPLICATE of R3 (and R6). Merge. Already executed (poc/BriVaultPoc.t.sol test_R3_redeem_bypass). Fix omits mint() and max*().
+
+R12 "Inherited mint() skips fee, minimum, start-date check" => ACCEPT facts, but MERGE into R3 (same root cause: inherited ERC4626 functions not overridden; same fix). Medium/Low-Med if kept separate.
+    - Executed (poc/BriVaultPoc3.t.sol): mint after start succeeds, deposit reverts.
+    - Late shares cannot join the event (joinEvent needs stakedAsset>0 and pre-start), so impact = lost fee + pool/share distortion. Stronger use: deposit tiny, join, then mint() big (no stake record) -> same payout inflation as H3.
+    - Remove internal "bug 1/2" references before submitting.
