@@ -57,3 +57,8 @@ R3  "Losers exit via inherited ERC4626 redeem()/withdraw(assets,..)"  => ACCEPT,
 R1 confirmed (profit ~3.208 tokens). R2 confirmed (refund 4.925 of 9.85). R3 confirmed (loser gets 4.925, winner withdraw reverts).
 M2 confirmed (victim refund 0.0002955 of 9.85). H2 confirmed (A refund + B redeem = 8.208 for a 5 deposit). H3 confirmed (attacker payout 9.456, honest winner reverts).
 Setup: clone repo, install OZ+forge-std into lib/, remappings @openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/ and forge-std/=lib/forge-std/src/.
+
+R4  "joinEvent many times -> double count + setWinner DoS"  => ACCEPT part 1 (High/Med-High), FIX part 2 (DoS overstated)
+    - EXECUTED (poc/BriVaultPoc2.t.sol): totalWinnerShares 19.7 vs real 9.85; each winner gets 2.4625; 4.925 locked, share supply 0 (no one can claim).
+    - DoS: setWinner costs ~1,293 gas/entry (3.88M at 3000 entries). Need ~23k+ entries to exceed 30M block limit, NOT "thousands". Cheap only on L2.
+    - "All deposits locked" is weak: inherited redeem() (R3) still lets users exit. Present DoS as Medium/secondary.
