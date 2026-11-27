@@ -79,3 +79,5 @@ R8  "deposit receiver mismatch (stake->receiver, shares->msg.sender)" => MERGE I
 
 R9  "cancelParticipation leaves stale winner accounting" => ACCEPT (= my H5), High-Medium. Related to R4 (same family: totalWinnerShares denominator wrong) but different root cause (cancel path), so submit separately.
     - EXECUTED (poc/BriVaultPoc5.t.sol).
+
+R10 "cancelParticipation leaves joined shares in winner count" => DUPLICATE of R9 (same root cause, same fix). Merge. Numbers (2.4625 paid, 2.4625 locked) are correct by hand and same mechanism as the R9 PoC.
