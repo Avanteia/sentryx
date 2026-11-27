@@ -70,3 +70,5 @@ R5  "unbounded usersAddress -> setWinner gas DoS"  => DUPLICATE of R4 part 2 / m
 R6  "Inherited redeem() early withdrawal"  => DUPLICATE of R3 (= my H1), weaker. Do NOT submit; merge into R3.
     - EXECUTED (poc/BriVaultPoc3.t.sol): early redeem returns 4.925; mint() works after start with no fee.
     - Misses the real damage: losers exit after result / winner withdraw() reverts (R3). Fix must also override withdraw(assets,receiver,owner), mint, and max*().
+
+R7  "Multiple deposits overwrite stakedAsset" => DUPLICATE of R2 (third copy). Do NOT submit again. Medium, not High. Already executed (poc/BriVaultPoc.t.sol test_R2_overwrite).
