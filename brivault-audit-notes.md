@@ -72,3 +72,7 @@ R6  "Inherited redeem() early withdrawal"  => DUPLICATE of R3 (= my H1), weaker.
     - Misses the real damage: losers exit after result / winner withdraw() reverts (R3). Fix must also override withdraw(assets,receiver,owner), mint, and max*().
 
 R7  "Multiple deposits overwrite stakedAsset" => DUPLICATE of R2 (third copy). Do NOT submit again. Medium, not High. Already executed (poc/BriVaultPoc.t.sol test_R2_overwrite).
+
+R8  "deposit receiver mismatch (stake->receiver, shares->msg.sender)" => MERGE INTO R1 (same root cause). Medium as standalone.
+    - EXECUTED (poc/BriVaultPoc4.t.sol): deposit(5,bob): alice holds shares but can't join; bob joins with 0 recorded shares; bob cancels and receives alice's 4.925.
+    - Report understates impact: real impact is theft (R1), and "permanently inaccessible" is wrong (bob can cancel, alice can redeem).
