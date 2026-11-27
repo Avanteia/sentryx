@@ -52,3 +52,8 @@ R3  "Losers exit via inherited ERC4626 redeem()/withdraw(assets,..)"  => ACCEPT,
     - Valid, math checked: loser redeems 4.925, vault left 4.925 < finalizedVaultAsset 9.85, winner withdraw() reverts (ERC20InsufficientBalance from token).
     - Add: same hole lets anyone exit before/during event, and mint() bypasses the deposit deadline and fee.
     - VERY high duplicate risk (most obvious bug). Fix is fine; add maxRedeem/maxWithdraw/maxMint = 0.
+
+## PoC EXECUTED (forge 1.5.1, solc 0.8.30, OZ v5.1.0) - poc/BriVaultPoc.t.sol - 6/6 pass
+R1 confirmed (profit ~3.208 tokens). R2 confirmed (refund 4.925 of 9.85). R3 confirmed (loser gets 4.925, winner withdraw reverts).
+M2 confirmed (victim refund 0.0002955 of 9.85). H2 confirmed (A refund + B redeem = 8.208 for a 5 deposit). H3 confirmed (attacker payout 9.456, honest winner reverts).
+Setup: clone repo, install OZ+forge-std into lib/, remappings @openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/ and forge-std/=lib/forge-std/src/.
