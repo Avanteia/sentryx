@@ -91,3 +91,7 @@ R12 "Inherited mint() skips fee, minimum, start-date check" => ACCEPT facts, but
 
 R13 "No bettor on winning team -> pot locked" => ACCEPT, Medium (= my M4). Separate root cause (no refund/sweep path). EXECUTED poc/BriVaultPoc6.t.sol: withdraw reverts didNotWin, setWinner can't be redone, pot locked; only exit is inherited redeem (R3).
     - Remove "bug 1" reference. Judges may call it edge case/low; strengthen with probability (48 teams) and no owner recovery.
+
+R14 "Transferable shares let a winner claim others' rewards" => ACCEPT, High. Executed poc/BriVaultPoc7.t.sol. Same root family as my H3 (withdraw uses balanceOf vs recorded shares) - judges may group with deposit-after-join/mint().
+    - Add Sybil case: attacker bets on 2 teams with 2 accounts, moves loser's shares to winner account -> takes whole pot.
+    - Fix non-transferable shares is incomplete: deposit-after-join and mint() still inflate balanceOf. Real fix: pay out using recorded userSharesToCountry, not balanceOf.
