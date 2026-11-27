@@ -47,3 +47,8 @@ R2  "second deposit overwrites stakedAsset (= vs +=)"  => ACCEPT with notes (Med
     - Lost funds are not "stuck forever": they stay in pool and go to winners; say so accurately.
     - Fix += is right but must also fix shares-to-receiver mismatch (R1). Duplicate risk high. PoC needed.
     - R2 severity confirmed by user: MEDIUM.
+
+R3  "Losers exit via inherited ERC4626 redeem()/withdraw(assets,..)"  => ACCEPT, HIGH (= my H1)
+    - Valid, math checked: loser redeems 4.925, vault left 4.925 < finalizedVaultAsset 9.85, winner withdraw() reverts (ERC20InsufficientBalance from token).
+    - Add: same hole lets anyone exit before/during event, and mint() bypasses the deposit deadline and fee.
+    - VERY high duplicate risk (most obvious bug). Fix is fine; add maxRedeem/maxWithdraw/maxMint = 0.
