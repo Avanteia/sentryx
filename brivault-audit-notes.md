@@ -76,3 +76,6 @@ R7  "Multiple deposits overwrite stakedAsset" => DUPLICATE of R2 (third copy). D
 R8  "deposit receiver mismatch (stake->receiver, shares->msg.sender)" => MERGE INTO R1 (same root cause). Medium as standalone.
     - EXECUTED (poc/BriVaultPoc4.t.sol): deposit(5,bob): alice holds shares but can't join; bob joins with 0 recorded shares; bob cancels and receives alice's 4.925.
     - Report understates impact: real impact is theft (R1), and "permanently inaccessible" is wrong (bob can cancel, alice can redeem).
+
+R9  "cancelParticipation leaves stale winner accounting" => ACCEPT (= my H5), High-Medium. Related to R4 (same family: totalWinnerShares denominator wrong) but different root cause (cancel path), so submit separately.
+    - EXECUTED (poc/BriVaultPoc5.t.sol).
