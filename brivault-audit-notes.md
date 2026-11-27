@@ -88,3 +88,6 @@ R12 "Inherited mint() skips fee, minimum, start-date check" => ACCEPT facts, but
     - Executed (poc/BriVaultPoc3.t.sol): mint after start succeeds, deposit reverts.
     - Late shares cannot join the event (joinEvent needs stakedAsset>0 and pre-start), so impact = lost fee + pool/share distortion. Stronger use: deposit tiny, join, then mint() big (no stake record) -> same payout inflation as H3.
     - Remove internal "bug 1/2" references before submitting.
+
+R13 "No bettor on winning team -> pot locked" => ACCEPT, Medium (= my M4). Separate root cause (no refund/sweep path). EXECUTED poc/BriVaultPoc6.t.sol: withdraw reverts didNotWin, setWinner can't be redone, pot locked; only exit is inherited redeem (R3).
+    - Remove "bug 1" reference. Judges may call it edge case/low; strengthen with probability (48 teams) and no owner recovery.
