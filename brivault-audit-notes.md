@@ -97,3 +97,5 @@ R14 "Transferable shares let a winner claim others' rewards" => ACCEPT, High. Ex
     - Fix non-transferable shares is incomplete: deposit-after-join and mint() still inflate balanceOf. Real fix: pay out using recorded userSharesToCountry, not balanceOf.
 
 R15 "Users can withdraw vault assets without winning" => DUPLICATE of R3 (4th copy: R3, R6, R11, R15). Weakest version: no numbers, no PoC, no loser-exit/winner-revert impact, misses mint(). Reject as separate submission.
+
+R16 "users can join the event multiple times" => DUPLICATE of R4 (part 1). Weaker: no numbers, no PoC, no locked-funds impact. Reject as separate submission.
