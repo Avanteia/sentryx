@@ -40,3 +40,9 @@ R1  "deposit() stake to receiver, shares to msg.sender -> double claim"  => ACCE
     - Must state step 4 depends on inherited ERC4626 redeem() being open (my H1); not mentioned in report.
     - Fix incomplete: mint-to-receiver alone still leaves transferable-shares + cancel double spend (H2) and stakedAsset overwrite (M1).
     - Duplicate risk high (overlaps H2/M2). PoC link not opened/run by me.
+
+R2  "second deposit overwrites stakedAsset (= vs +=)"  => ACCEPT with notes (Medium, maybe Low-Med)
+    - Valid, same as my M1. Math correct: 2x4.925 deposited, refund 4.925, all 9.85 shares burned, 4.925 lost.
+    - Weak as written: self-inflicted loss, no attacker. Strengthen with third-party variant: deposit(dust, receiver=victim) overwrites victim stake (M2).
+    - Lost funds are not "stuck forever": they stay in pool and go to winners; say so accurately.
+    - Fix += is right but must also fix shares-to-receiver mismatch (R1). Duplicate risk high. PoC needed.
