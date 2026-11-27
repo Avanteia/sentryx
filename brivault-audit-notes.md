@@ -32,3 +32,11 @@ L2  Constructor: no validation of start>now, end>start, participationFeeAddress!
 L3  BriTechToken.mint() unrestricted repeat-callable by owner (no cap). Vault and token share name/symbol "BriTechLabs"/"BTT".
 L4  Missing Deposit event / maxDeposit not reflecting closed window; unused vars stakedAmount, totalAssetsShares; Ownable imported via relative path.
 L5  No reentrancy guard / pause; fee-on-transfer & rebasing tokens unsupported (README says ERC20 only).
+
+---
+# Team report reviews
+R1  "deposit() stake to receiver, shares to msg.sender -> double claim"  => ACCEPT with notes
+    - Math checked by hand: 4.925 stake/shares, redeem 4.925*9.85/14.775 = 3.283, profit ~3.21. Correct.
+    - Must state step 4 depends on inherited ERC4626 redeem() being open (my H1); not mentioned in report.
+    - Fix incomplete: mint-to-receiver alone still leaves transferable-shares + cancel double spend (H2) and stakedAsset overwrite (M1).
+    - Duplicate risk high (overlaps H2/M2). PoC link not opened/run by me.
