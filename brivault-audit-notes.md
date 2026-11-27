@@ -81,3 +81,5 @@ R9  "cancelParticipation leaves stale winner accounting" => ACCEPT (= my H5), Hi
     - EXECUTED (poc/BriVaultPoc5.t.sol).
 
 R10 "cancelParticipation leaves joined shares in winner count" => DUPLICATE of R9 (same root cause, same fix). Merge. Numbers (2.4625 paid, 2.4625 locked) are correct by hand and same mechanism as the R9 PoC.
+
+R11 "Unrestricted inherited ERC4626 withdrawal lets losers withdraw" => DUPLICATE of R3 (and R6). Merge. Already executed (poc/BriVaultPoc.t.sol test_R3_redeem_bypass). Fix omits mint() and max*().
