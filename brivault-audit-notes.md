@@ -1,0 +1,34 @@
+# BriVault (CodeHawks 2025-11-brivault) – audit notes
+
+Repo: https://github.com/CodeHawks-Contests/2025-11-brivault  (scope: src/briVault.sol, src/briTechToken.sol)
+Status: manual review only. Findings are NOT yet confirmed with a Foundry PoC (forge not installed in this session).
+
+## High / Critical
+H1  Inherited ERC4626 mint/redeem/withdraw(assets,receiver,owner) not overridden -> bypass all event rules
+    (deposit after start via mint(); losers redeem pro-rata any time; fee skipped on mint()).
+H2  cancelParticipation refunds stakedAsset[msg.sender] but burns only balanceOf(msg.sender); shares are transferable
+    -> transfer shares to accomplice, cancel, keep refund AND shares (double spend).
+H3  withdraw() pays balanceOf * finalizedVaultAsset / totalWinnerShares, but totalWinnerShares is a snapshot from joinEvent.
+    deposit after joinEvent (or share transfer) -> payout > entitlement, drains pool, later winners revert.
+H4  joinEvent callable repeatedly -> usersAddress duplicates -> totalWinnerShares double counted; also multi-country
+    recording (userSharesToCountry old country never cleared) -> winners underpaid, funds stuck.
+H5  cancelParticipation after joinEvent does not clean userSharesToCountry / usersAddress / numberOfParticipants /
+    totalParticipantShares -> totalWinnerShares includes burned shares -> winners underpaid, funds stuck.
+
+## Medium
+M1  deposit(): stakedAsset[receiver] = stakeAsset (overwrite, not +=) -> 2nd deposit makes cancel refund too little but burns all shares.
+M2  deposit(): shares minted to msg.sender, accounting credited to receiver -> ERC4626 violation; attacker can overwrite
+    a victim's stakedAsset with a dust amount (victim loses funds on cancel).
+M3  setWinner -> _getWinnerShares loops unbounded usersAddress; spam joinEvent (duplicates) -> OOG, winner can never be set.
+M4  totalWinnerShares == 0 (nobody on winning team) -> withdraw div-by-zero, all funds locked, no owner sweep/refund path.
+M5  Share-price donation/inflation: _convertToShares uses raw token balance; low minimumAmount + direct donation -> victim mints 0 shares.
+    (Note: the custom _convertToShares(uint256) is an overload, does not override OZ's internal one.)
+M6  Owner trust: setCountry callable any time (can rename teams after bets); setWinner has no oracle; empty-string team
+    name lets users who never joined pass the winner check (userToCountry "" == winner "").
+
+## Low / Info
+L1  Boundary inconsistency: deposit/cancel use >= eventStartDate, joinEvent uses >.
+L2  Constructor: no validation of start>now, end>start, participationFeeAddress!=0 (fee transfer to 0 reverts -> deposits DoS).
+L3  BriTechToken.mint() unrestricted repeat-callable by owner (no cap). Vault and token share name/symbol "BriTechLabs"/"BTT".
+L4  Missing Deposit event / maxDeposit not reflecting closed window; unused vars stakedAmount, totalAssetsShares; Ownable imported via relative path.
+L5  No reentrancy guard / pause; fee-on-transfer & rebasing tokens unsupported (README says ERC20 only).
