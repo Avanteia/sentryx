@@ -46,3 +46,4 @@ R2  "second deposit overwrites stakedAsset (= vs +=)"  => ACCEPT with notes (Med
     - Weak as written: self-inflicted loss, no attacker. Strengthen with third-party variant: deposit(dust, receiver=victim) overwrites victim stake (M2).
     - Lost funds are not "stuck forever": they stay in pool and go to winners; say so accurately.
     - Fix += is right but must also fix shares-to-receiver mismatch (R1). Duplicate risk high. PoC needed.
+    - R2 severity confirmed by user: MEDIUM.
