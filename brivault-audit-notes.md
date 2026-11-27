@@ -62,3 +62,7 @@ R4  "joinEvent many times -> double count + setWinner DoS"  => ACCEPT part 1 (Hi
     - EXECUTED (poc/BriVaultPoc2.t.sol): totalWinnerShares 19.7 vs real 9.85; each winner gets 2.4625; 4.925 locked, share supply 0 (no one can claim).
     - DoS: setWinner costs ~1,293 gas/entry (3.88M at 3000 entries). Need ~23k+ entries to exceed 30M block limit, NOT "thousands". Cheap only on L2.
     - "All deposits locked" is weak: inherited redeem() (R3) still lets users exit. Present DoS as Medium/secondary.
+
+R5  "unbounded usersAddress -> setWinner gas DoS"  => DUPLICATE of R4 part 2 / my M3. Do NOT submit separately; merge into R4. Medium at best.
+    - No numbers/PoC; ~23k entries needed (measured 1,293 gas/entry); "funds locked indefinitely" weakened by open redeem() (R3).
+    - Same root cause as R4 (no duplicate check in joinEvent) -> would be dedup'd.
