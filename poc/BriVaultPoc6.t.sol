@@ -21,7 +21,7 @@ contract Poc6 is Test {
         vm.prank(owner); vm.expectRevert(BriVault.WinnerAlreadySet.selector); v.setWinner(1);
         console.log("locked in vault:", t.balanceOf(address(v)));
         // only escape: inherited redeem (R3 hole)
-        vm.prank(u1); v.redeem(v.balanceOf(u1), u1, u1);
+        uint256 sh = v.balanceOf(u1); vm.prank(u1); v.redeem(sh, u1, u1);
         console.log("escaped only via inherited redeem():", t.balanceOf(u1) - 90 ether);
     }
 }
