@@ -99,3 +99,10 @@ R14 "Transferable shares let a winner claim others' rewards" => ACCEPT, High. Ex
 R15 "Users can withdraw vault assets without winning" => DUPLICATE of R3 (4th copy: R3, R6, R11, R15). Weakest version: no numbers, no PoC, no loser-exit/winner-revert impact, misses mint(). Reject as separate submission.
 
 R16 "users can join the event multiple times" => DUPLICATE of R4 (part 1). Weaker: no numbers, no PoC, no locked-funds impact. Reject as separate submission.
+
+=== FINAL TRIAGE of team's 11 findings (verified by executed PoCs unless noted) ===
+SUBMIT (7): #9 inherited redeem/withdraw/mint (High, +#5 merged) | #11 receiver mismatch double claim (High, +#2 merged) | #8 share transfer drains pot (High, replaces #4) |
+            #7 repeated joinEvent double count (High, +#1 DoS merged, DoS claim must be corrected to ~23k entries) | #3 cancel leaves stale winner shares (Med-High) |
+            #10 stakedAsset overwrite (Med, add third-party overwrite) | #6 no bettor on winner (Med).
+MERGE/REJECT: #1->#7, #2->#11, #4->#8, #5->#9.
+NOT YET SUBMITTED / optional: deposit-after-join & mint-after-join payout inflation (same root cause as #8: payout uses balanceOf), share-price donation inflation (M5, unexecuted), owner-trust items (setCountry any time, empty team name).
