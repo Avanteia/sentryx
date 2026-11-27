@@ -66,3 +66,7 @@ R4  "joinEvent many times -> double count + setWinner DoS"  => ACCEPT part 1 (Hi
 R5  "unbounded usersAddress -> setWinner gas DoS"  => DUPLICATE of R4 part 2 / my M3. Do NOT submit separately; merge into R4. Medium at best.
     - No numbers/PoC; ~23k entries needed (measured 1,293 gas/entry); "funds locked indefinitely" weakened by open redeem() (R3).
     - Same root cause as R4 (no duplicate check in joinEvent) -> would be dedup'd.
+
+R6  "Inherited redeem() early withdrawal"  => DUPLICATE of R3 (= my H1), weaker. Do NOT submit; merge into R3.
+    - EXECUTED (poc/BriVaultPoc3.t.sol): early redeem returns 4.925; mint() works after start with no fee.
+    - Misses the real damage: losers exit after result / winner withdraw() reverts (R3). Fix must also override withdraw(assets,receiver,owner), mint, and max*().
