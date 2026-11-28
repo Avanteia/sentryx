@@ -32,3 +32,8 @@ Fuzzing rate rounding, loss-factor (bad debt) interactions across markets, neste
 - sale (random tick, partial size, time elapsed): no instant value loss for non-forceSellable (shortfall absorbed in rates).
 - forceDeallocate (random size, fees 0-3 cbp, time): vault never ends poorer.
 Still unexplored: bad-debt (lossFactor>0) combined with sales/buys/caps, nested vaults, multi-market shortfall edge (loop break), maturity-crossing.
+
+## Bad-debt fuzz (poc/morpho/BadDebtFuzz.t.sol) - 4000 runs each, bad debt asserted created every run, all PASS (no bug)
+- realAssets <= live undiscounted net credit after a loss.
+- After a loss: forceDeallocate / sale at random tick / sync (deallocate 0) / extra buy in the lossy market: no value created or destroyed beyond rounding.
+Remaining unexplored: multi-market shortfall loop early-break, cap/duration-cap interplay across maturities, loss during an in-flight sale callback, nested vaults, real VaultV2 (not mock) end-to-end.
