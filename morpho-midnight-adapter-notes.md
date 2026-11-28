@@ -26,3 +26,9 @@ onSell shortfall distribution, duration caps, forceRemove, ratifier signature/no
 
 ## Not yet covered
 Fuzzing rate rounding, loss-factor (bad debt) interactions across markets, nested-vault/caps interactions, WhitelistEnterSubGate sig logic edge cases.
+
+## Fuzz round (poc/morpho/ValuationFuzz.t.sol) - 5000 runs each, all PASS (no bug)
+- buy: value (idle + realAssets) not created or destroyed beyond rounding.
+- sale (random tick, partial size, time elapsed): no instant value loss for non-forceSellable (shortfall absorbed in rates).
+- forceDeallocate (random size, fees 0-3 cbp, time): vault never ends poorer.
+Still unexplored: bad-debt (lossFactor>0) combined with sales/buys/caps, nested vaults, multi-market shortfall edge (loop break), maturity-crossing.
