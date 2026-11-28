@@ -1,0 +1,28 @@
+# Morpho Midnight Adapter (Cantina) - working notes
+
+Scope: morpho-org/vault-v2 @ bbeda7b27ae80abcf070e0158cb8a31e87bb2286, src/adapters/midnight (+ Midnight core @ 4e2570e for context).
+Env: forge 1.5.1, solc 0.8.37/0.8.28/0.8.34 installed into ~/.svm. Build needs: lib/* submodules cloned at pinned SHAs,
+`forge build lib/midnight/src/Midnight.sol` (artifact), test deployCode paths patched to out/*.json, `--skip test/periphery/*`.
+43/315 baseline tests fail in my env (they use `forge-config: isolate=true`, so env artifact, not product bugs).
+
+## STATUS: no confirmed High/Medium yet.
+
+## Hypotheses TESTED AND DISPROVED (do not submit)
+H-A  setConsumed(group0, uint128.max) permanently blocks forceDeallocate (IKR).
+     DISPROVED: tick 0 price rounds to 0 => sellerAssets 0 => consumed unchanged => take succeeds.
+H-B  Hostile enterGate re-enters Midnight.take while adapter.inForceDeallocate==true and adapter.isRatified() blindly returns
+     CALLBACK_SUCCESS (forged adapter-maker offers => steal credit in other markets).
+     DISPROVED: Midnight calls canIncreaseCredit/canIncreaseDebt via STATICCALL (view interface) -> StateChangeDuringStaticCall.
+     (poc/morpho/PocHostileGate.t.sol shows the revert.) Still a fragile design: the blanket bypass is only safe because gates are view.
+
+## Reviewed, no issue found
+timelock/submit/abdicate flow, multicall delegatecall msg.sender/msg.data, removeMarket swap-pop, onBuy rate math,
+onSell shortfall distribution, duration caps, forceRemove, ratifier signature/nonce logic, IKR gate admit/unadmit, factory salting.
+
+## Low / Info leads (unverified or no impact)
+- IKRCompatibleEnterGate.unadmit() has no access control (only clears transient state in same tx; no impact found).
+- inForceDeallocate makes isRatified accept ANY offer: defense-in-depth suggestion (bind to the exact offer hash).
+- onBuy/onSell can revert on zero amortized value (division by zero) -> dust DoS of a trade, documented as "can revert".
+
+## Not yet covered
+Fuzzing rate rounding, loss-factor (bad debt) interactions across markets, nested-vault/caps interactions, WhitelistEnterSubGate sig logic edge cases.
